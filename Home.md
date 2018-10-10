@@ -3,10 +3,12 @@ Welcome to the NAT_IK2200 wiki!
 <!-- GFM-TOC -->
 * [Introduction](#Introduction)
 * [1. Profiling of NAT performance](#1-Profiling-NAT-performance)
+* [2. Brief summary of instructions](#2-Brief-summary)
 <!-- GFM-TOC -->
+
 # Introduction
 This wiki contains the brief explanation of our single core NAT system performance test and possible implementation of multi-core NAT system.
-# 1. Profiling of NAT performance
+# 1-Profiling-of-NAT-performance
 ## 1.1 Linux Perf tool
 During the profiling stage of our project, we choose the [Perf tool](https://perf.wiki.kernel.org/index.php/Tutorial#Introduction) as our powerful performance counter, the perf tool contains multiple different functions, we apply specifically 3 different functions in our test:
 
