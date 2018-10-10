@@ -1,14 +1,14 @@
-Welcome to the NAT_IK2200 wiki!
+Welcome to the IK2200_NAT wiki!
 
 <!-- GFM-TOC -->
 * [Introduction](#Introduction)
 * [1. Profiling of NAT performance](#1-Profiling-NAT-performance)
-* [2. Brief summary of instructions](#2-Brief-summary)
+* [2. Brief Summary of Instructions](#2-Brief-summary)
 <!-- GFM-TOC -->
 
 # Introduction
 This wiki contains the brief explanation of our single core NAT system performance test and possible implementation of multi-core NAT system.
-# 1-Profiling-of-NAT-performance
+# 1. Profiling of NAT performance
 ## 1.1 Linux Perf tool
 During the profiling stage of our project, we choose the [Perf tool](https://perf.wiki.kernel.org/index.php/Tutorial#Introduction) as our powerful performance counter, the perf tool contains multiple different functions, we apply specifically 3 different functions in our test:
 
@@ -73,6 +73,77 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 ![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/plot/Profiling%20Plot/tcp/diff-50_tcp.svg)
 
+#2.Brief Summary of Instructions
+
+首先需要ssh进入自己local的VM，此时VM配置了三个网卡，其中一个是与外界通信的网关，型号：‘e1000’
+
+但是为了可以增加flow和本身的发包速率，并且支持多队列以便测试bottleneck performance，我们将左右两端网卡改为型号‘vmxnet3’
+
+需要一些配置时间和过程，本人mac OS Mojave版本系统，虚拟机VMware Fusion，安装Ubuntu 16.04
+
+（安装vmware tools——更改.vmx文件其中配置 virtualdev=‘vmxnet3‘——配置vmxnet3网卡多队列模式）
+
+参考以下链接：
+
+https://kb.vmware.com/s/article/1022525?docid=1014522
+https://kb.vmware.com/articleview?docid=2020567&lang=zh_CN
+
+更改之后可以使用```ethtools```检查， 具体指令：
+
+```
+ethtools -i ens160/192(根据自己设备号改动）
+ethtools -S ens160/192
+
+```
+##2.1 NAT VM
+
+配置好我们的VM之后进行NAT的单独配置：
+
+
+```
+sudo ifconfig ens160/192 down
+sudo -s
+cd ~
+cd /root/dpdk-stable-17.11.4/usertools
+./dpdk-setup.sh
+14-17-20-22-23-23-22-34(27 check)
+
+```
+
+
+
+```
+接下来我们需要编译fastclick,使其与DPDK相配置：
+cd /home/fanyuan/NAT_c/fastclick/
+```
+```
+./configure --enable-multithread --disable-linuxmodule --enable-intel-cpu --enable-user-multithread --verbose CFLAGS="-g -O1" CXXFLAGS="-g -std=gnu++11 -O1" --disable-dynamic-linking --enable-poll --enable-bound-port-transfer --enable-dpdk --enable-batch --with-netmap=no --enable-zerocopy --enable-dpdk-pool --disable-dpdk-packet
+
+```
+
+这里很重要！！
+
+-O1 是特殊para 用于system profiling更加精准
+
+-O3 是进行收发包时click的特定配置
+
+意义？
+
+```
+
+make && make install
+cd /home/fanyuan/NAT_c/click_config
+click --dpdk -c 0x2 -n 1 -- single-core-NAT/dpdk-forwarding (single core setup) 
+```
+
+```
+此处为click脚本中相应需要改动的IP地址以及其mac地址：
+
+left_interface     192.168.104.128    00:0c:29:17:ec:a2
+right_interface    172.16.216.128     00:0c:29:17:ec:ac
+
+
+```
 
 ***
 To be continued...
