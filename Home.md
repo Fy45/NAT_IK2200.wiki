@@ -12,7 +12,7 @@ This wiki contains the brief explanation of our single core NAT system performan
 ## 1.1 Linux Perf tool
 During the profiling stage of our project, we choose the [Perf tool](https://perf.wiki.kernel.org/index.php/Tutorial#Introduction) as our powerful performance counter, the perf tool contains multiple different functions, we apply specifically 3 different functions in our test:
 
-``` perf record -ag -e cycles -o data/name_of_flow.data  -- sleep 100``` 
+``` perf record -g -C 1 -e cycles -o data/name_of_flow.data  -- sleep 100``` 
 
 This command with several parameters has the job to analyze the whole system CPUs performance for 100 seconds, taking CPU cycles event as metrics and keep the extra calling relationship between different stacks/functions. This will reveal the performance bottleneck on certain functions easily.
 
@@ -28,7 +28,7 @@ Finally, we could view the real-time performance for the specific event of the c
 
 As we want to compare the performance of our middle system with and without NAT running in the KVM, so there will be a change trend of our profiling result. In that case, we found a plotting tool named [FlameGraphs](http://www.brendangregg.com/flamegraphs.html), with the help of ```perf script``` to generate the graphs for the system changes as we desired. The whole figure looks like a beating flame, which is the origin of its name. Burning at the tip of the flame is the operation that the CPU is performing, but it should be noted that the color is random and has no special meaning. The vertical indicates the depth of the call stack, and the horizontal indicates the time consumed. Because the call stack is sorted alphabetically in the horizontal direction, and the same call stack will be merged, the larger the width of a grid, the more likely it is to be a bottleneck.
 
-All the plots are stored in ```IK2200_NAT/Profiling Plot/ ```, we carried out 2 separated transport protocols with a different number of flows per set and generated its flamegraphs as the tool provided us.
+All the plots are stored in ```NAT_IK2200/plot/Plotting Plot ```, we carried out 2 separated transport protocols with a different number of flows per set and generated its flamegraphs as the tool provided us.
 
 The command line we use is:
 
