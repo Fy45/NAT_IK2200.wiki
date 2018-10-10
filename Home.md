@@ -73,7 +73,7 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 ![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/plot/Profiling%20Plot/tcp/diff-50_tcp.svg)
 
-#2.Brief Summary of Instructions
+# 2.Brief Summary 
 
 首先需要ssh进入自己local的VM，此时VM配置了三个网卡，其中一个是与外界通信的网关，型号：‘e1000’
 
@@ -95,7 +95,7 @@ ethtools -i ens160/192(根据自己设备号改动）
 ethtools -S ens160/192
 
 ```
-##2.1 NAT VM
+## 2.1 NAT VM
 
 配置好我们的VM之后进行NAT的单独配置：
 
