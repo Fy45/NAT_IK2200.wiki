@@ -162,7 +162,7 @@ right_interface    172.16.216.128     00:0c:29:17:ec:ac
 
 ```
 ## 2.2 Generator/Sink VM
-在我们之前的拓扑中![old topology](https://rawgit.com/Fy45/NAT_IK2200/blob/master/topology_old.jpeg)
+在我们之前的拓扑中![old topology](https://github.com/Fy45/NAT_IK2200/blob/master/topology_old.jpeg)
 整个network是由三个部分组成的，分别是generator，NAT和sink。 NAT两端的机器分别作用于发包和收包，所以在这个阶段我们需要配置路由表使其网络连通，
 
 ```
@@ -176,7 +176,7 @@ sudo ip route add 192.168.104.0/24 dev ens39 via 172.16.216.128
 
 在测试NAT的过程中，为了加速整个过程同时很好的caputure问题所在，我们使用了DPDK的辅助，在DPDK开启的过程中，NAT机器上与其bind的网卡会相应的消失从而失去ip地址，但实际上这个网址还以一种伪ip的形式存在，以供generator和sink连通存在。
 
-![new topology](https://rawgit.com/Fy45/NAT_IK2200/blob/master/topology.png)
+![new topology](https://github.com/Fy45/NAT_IK2200/blob/master/topology.png)
 
 然而在我们修改了拓扑图使得generator与sink存在于一台虚拟机上时（目的是为了使用[Trex](https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_introduction)作为发包工具,后面有安装使用过程），因为拓扑变得简单，所以也就不存在配置路由表的过程。
 
