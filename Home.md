@@ -52,7 +52,7 @@ Conveniently, it's a combined line, * for the first part of this command we use 
 
 <p align="center">__50 streams of TCP flow without NAT__</p>
 
-![50 streams of TCP flow](https://fy45.github.io/plot/tcp_50.html)
+![50 streams of TCP flow](https://fy45.github.io/plot/tcp_50.svg)
 
 <p align="center">__50 streams of TCP flow with NAT__</p>
 
