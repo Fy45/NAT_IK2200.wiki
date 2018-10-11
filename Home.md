@@ -26,6 +26,7 @@ This command with several parameters has the job to analyze the whole system CPU
 After we kept the record as name_of_flow.data we can analyze the CPU utilization status we collect sorted by the process without the child function. For readability, the command counts the percentage of each call stack and then ranks from high to low. 
 
 ``` perf top -p pid -e event_name ```
+
 Finally, we could view the real-time performance for the specific event of the certain process.
 
 ## 1.2 FlameGraphs
@@ -101,7 +102,7 @@ https://kb.vmware.com/s/article/1022525?docid=1014522
 
 https://kb.vmware.com/articleview?docid=2020567&lang=zh_CN
 
-更改之后可以使用```ethtools```检查， 具体指令：
+更改之后可以使用```ethtool```检查， 具体指令：
 
 ```
 ethtool -i ens160/192(根据自己设备号改动）
