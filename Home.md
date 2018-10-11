@@ -12,9 +12,14 @@ This wiki contains the brief explanation of our single core NAT system performan
 ## 1.1 Linux Perf tool
 During the profiling stage of our project, we choose the [Perf tool](https://perf.wiki.kernel.org/index.php/Tutorial#Introduction) as our powerful performance counter, the perf tool contains multiple different functions, we apply specifically 3 different functions in our test:
 
-``` perf record -g -C 1 -e cycles -o data/name_of_flow.data  -- sleep 100``` 
+``` perf record -ag -e cycles -o data/name_of_flow.data  -- sleep 100``` 
 
 This command with several parameters has the job to analyze the whole system CPUs performance for 100 seconds, taking CPU cycles event as metrics and keep the extra calling relationship between different stacks/functions. This will reveal the performance bottleneck on certain functions easily.
+
+
+``` perf record  -C 1 -g -e cycles -o data/name_of_flow.data --call-graph dwarf -- sleep 100 ```
+
+这里的指令是我们与TA见面后我们进行了对上面命令的修改，并再次进行了performance profiling. 与原本对整个系统CPU进行profiling不同的是，这里我们规定了特定的CPU也就是我们运行click的CPU， 在click脚本运行时指令中有```-c 0x2 ``` 这里0x2是1号CPU核的掩码，故我们这里-C 1.
 
 ``` perf report -i data/name_of_flow.data -n --stdio --no-children -s pid ```
 
@@ -28,11 +33,13 @@ Finally, we could view the real-time performance for the specific event of the c
 
 As we want to compare the performance of our middle system with and without NAT running in the KVM, so there will be a change trend of our profiling result. In that case, we found a plotting tool named [FlameGraphs](http://www.brendangregg.com/flamegraphs.html), with the help of ```perf script``` to generate the graphs for the system changes as we desired. The whole figure looks like a beating flame, which is the origin of its name. Burning at the tip of the flame is the operation that the CPU is performing, but it should be noted that the color is random and has no special meaning. The vertical indicates the depth of the call stack, and the horizontal indicates the time consumed. Because the call stack is sorted alphabetically in the horizontal direction, and the same call stack will be merged, the larger the width of a grid, the more likely it is to be a bottleneck.
 
-All the plots are stored in ```NAT_IK2200/plot/Plotting Plot ```, we carried out 2 separated transport protocols with a different number of flows per set and generated its flamegraphs as the tool provided us.
+All the plots are stored in ```IK2200_NAT/Profiling Plot/ ```, we carried out 2 separated transport protocols with a different number of flows per set and generated its flamegraphs as the tool provided us.
 
 The command line we use is:
 
-```perf script -i data/name_of_flow.data | FlameGraph/stackcollapse-perf.pl | FlameGraph/flamegraph.pl > graphs/name_of_flow.svg ```
+```
+perf script -i data/name_of_flow.data | FlameGraph/stackcollapse-perf.pl | FlameGraph/flamegraph.pl > graphs/name_of_flow.svg
+```
 
 Conveniently, it's a combined line, * for the first part of this command we use ```perf script``` to analyze the perf data and create the collapsed call stack file.* Then use ```stackcollapse-perf.pl``` in FlameGraphs to collapse the symbols the former file, from folded file to unfolded one.*  Finally, we generate the flame graph in _.svg_ format.
 
@@ -59,11 +66,16 @@ However, in order to deal with the performance regression problem, it is necessa
 
 In this part, we use the command lines shown below:
 
-```perf script -i data/name_of_flow.data | FlameGraph/stackcollapse-perf.pl > name_of_flow.folded ```
+
+```
+perf script -i data/name_of_flow.data | FlameGraph/stackcollapse-perf.pl > name_of_flow.folded 
+```
 
 and
 
-```FlameGraph/difffolded.pl -n name_of_flow2.folded name_of_flow1.folded | FlameGraph/flamegraph.pl --negate > graphs/diff.svg ```
+```
+FlameGraph/difffolded.pl -n name_of_flow2.folded name_of_flow1.folded | FlameGraph/flamegraph.pl --negate > graphs/diff.svg
+```
 
 The first line has the same effect as we produce the flamegraph, and the latter one has the meaning of when using the differential flamegraph function for generation, ``` --negate``` is to reverse the color scheme, and transpose of the two .fold files is to based on the pre-modification profile file, and the color of the graph indicates what will happen.
 
@@ -73,7 +85,7 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 ![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/plot/Profiling%20Plot/tcp/diff-50_tcp.svg)
 
-# 2.Brief Summary 
+# 2.Brief Summary of Instructions
 
 首先需要ssh进入自己local的VM，此时VM配置了三个网卡，其中一个是与外界通信的网关，型号：‘e1000’
 
@@ -86,14 +98,13 @@ So in this following graph, the width of the figure is as same as the flamegraph
 参考以下链接：
 
 https://kb.vmware.com/s/article/1022525?docid=1014522
-
 https://kb.vmware.com/articleview?docid=2020567&lang=zh_CN
 
 更改之后可以使用```ethtools```检查， 具体指令：
 
 ```
-ethtools -i ens160/192(根据自己设备号改动）
-ethtools -S ens160/192
+ethtool -i ens160/192(根据自己设备号改动）
+ethtool -S ens160/192
 
 ```
 ## 2.1 NAT VM
@@ -145,6 +156,62 @@ right_interface    172.16.216.128     00:0c:29:17:ec:ac
 
 
 ```
+## 2.2 Generator/Sink VM
+在我们之前的拓扑中![old topology](https://github.com/Fy45/NAT_IK2200/blob/master/topology_old.jpeg)
+整个network是由三个部分组成的，分别是generator，NAT和sink。 NAT两端的机器分别作用于发包和收包，所以在这个阶段我们需要配置路由表使其网络连通，
+
+```
+ifconfig (to see the IP and mac address)
+sudo ip route add 172.16.216.0/24 dev ens38 via 192.168.104.128
+sudo ip route add 192.168.104.0/24 dev ens39 via 172.16.216.128
+
+```
+这里我们将对方的地址网段加入我们路由表中并且让所有的traffic通过ens38/39的网卡
+后面的via所标注的IP地址则为NAT机器上与我们本身相连的网卡地址。
+
+在测试NAT的过程中，为了加速整个过程同时很好的caputure问题所在，我们使用了DPDK的辅助，在DPDK开启的过程中，NAT机器上与其bind的网卡会相应的消失从而失去ip地址，但实际上这个网址还以一种伪ip的形式存在，以供generator和sink连通存在。
+
+![new topology](https://github.com/Fy45/NAT_IK2200/blob/master/topology.png)
+然而在我们修改了拓扑图使得generator与sink存在于一台虚拟机上时（目的是为了使用[Trex](https://trex-tgn.cisco.com/trex/doc/trex_manual.html#_introduction)作为发包工具,后面有安装使用过程），因为拓扑变得简单，所以也就不存在配置路由表的过程。
+
+### Trex安装及使用
+```
+To install trex v2.43
+
+mkdir trex && cd trex 
+wget --no-cache http://trex-tgn.cisco.com/trex/release/v2.43.tar.gz 
+tar -zxvf v2.43.tar.gz
+
+```
+进入trex文件夹后我们需要进行环境的基本配置，在这里就能基本了解trex的工作原理
+
+```
+nano v2.43/cfg/simple_cfg.yaml 
+(modify it according to your vm address)
+
+e.g.
+- port_limit      : 2   #端口数量限制
+  version         : 2   #trex版本
+
+  interfaces    : ["03:00.0","0b:00.0"]
+  port_info       :  
+          - ip         : 172.16.216.130   #本端ens虚接口地址
+            default_gw : 172.16.216.128   #对端DUT接口地址
+          - ip         : 192.168.104.131
+            default_gw : 192.168.104.128
+ 
+sudo cp cfg/simple_cfg.yaml /etc/trex_cfg.yaml
+```
+参考是我local 虚拟机上的配置，DUT我至今没有完全理解其主要作用，但在配置文件中他担当了发包下一跳端口的地址，也就是我们NAT上与其相对应的IP。
+
+```
+sudo ./t-rex-64 -i (start the server)
+sudo ./trex-console
+start -f testyaml/conf/xxxx.yaml -p 0 -d 100 （both TCP&UDP flow）
+stop
+
+```
+如果出现关闭进程问题记得进行```ps -e```检查并且 ```kill -9 -pid```关闭, Trex本身还带有GUI界面，使用感受很流畅，但是出于我们此次project收集数据的考虑，这里我们还是使用了console。
 
 ***
 To be continued...
