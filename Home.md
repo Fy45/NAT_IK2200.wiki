@@ -22,7 +22,7 @@ This command with several parameters has the job to analyze the whole system CPU
 
 ``` perf record  -C 1 -g -e cycles -o data/name_of_flow.data --call-graph dwarf -- sleep 100 ```
 
-这里的指令是我们与TA见面后我们进行了对上面命令的修改，并再次进行了performance profiling. 与原本对整个系统CPU进行profiling不同的是，这里我们规定了特定的CPU也就是我们运行click的CPU. 使得整个profiling的效果会更佳，得到的信息也就会更多。 在click脚本运行时指令中有```-c 0x2 ``` 这里0x2是1号CPU核的掩码，故我们这里-C 1.
+这里的指令是我们与TA见面后我们进行了对上面命令的修改，并再次进行了performance profiling. 与原本对整个系统CPU进行profiling不同的是，这里我们规定了特定的CPU也就是我们运行[click](https://github.com/tbarbette/fastclick)的CPU. 使得整个profiling的效果会更佳，得到的信息也就会更多。 在click脚本运行时指令中有```-c 0x2 ``` 这里0x2是1号CPU核的掩码，故我们这里-C 1.
 
 ``` perf report -i data/name_of_flow.data -n --stdio --no-children -s pid ```
 
