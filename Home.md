@@ -57,8 +57,8 @@ Conveniently, it's a combined line, * for the first part of this command we use 
 
 <p align="center">__50 streams of TCP flow with NAT__</p>
 
-[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/tcp/nat_tcp_50.svg)]
-(https://fy45.github.io/nat_tcp_50.svg)
+[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/tcp/nat_tcp_50.svg)](https://fy45.github.io/nat_tcp_50.svg)
+
 
 It's obviously to obtain from the graphs that the transmitting process using NAT is taking more of CPU performance than without NAT in the middle.
 
@@ -89,8 +89,8 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 <p align="center">__50 streams of TCP flow Differential FlameGraph__</p>
 
-[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff-tcp-50.svg)]
-(https://fy45.github.io/diff-tcp-50.svg)
+[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff-tcp-50.svg)](https://fy45.github.io/diff-tcp-50.svg)
+
 
 <h1 id="2">2. Brief Summary of Instructions</h1>
 
