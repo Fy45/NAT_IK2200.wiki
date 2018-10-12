@@ -80,7 +80,7 @@ perf script -i data/name_of_flow.data | FlameGraph/stackcollapse-perf.pl > name_
 and
 
 ```
-FlameGraph/difffolded.pl -n name_of_flow2.folded name_of_flow1.folded | FlameGraph/flamegraph.pl --negate > graphs/diff.svg
+FlameGraph/difffolded.pl -n nat_name_of_flow.folded name_of_flow.folded | FlameGraph/flamegraph.pl --negate > graphs/diff.svg
 ```
 
 The first line has the same effect as we produce the flamegraph, and the latter one has the meaning of when using the differential flamegraph function for generation, ``` --negate``` is to reverse the color scheme, and transpose of the two .fold files is to based on the pre-modification profile file, and the color of the graph indicates what will happen.
@@ -91,6 +91,13 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 [![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff-tcp-50.svg)](https://fy45.github.io/diff-tcp-50.svg)
 
+[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff1.svg)](https://fy45.github.io/diff1.svg)
+
+The second differential flame graph has a different meaning since the situation of we performed NAT or not has different functions in the script. The second flame graph was produced by 
+```
+FlameGraph/difffolded.pl -n name_of_flow.folded nat_name_of_flow.folded | FlameGraph/flamegraph.pl > graphs/diff.svg
+```
+And the width is based on the modified profile file, i.e. system with NAT and the color indicates that it has occurred.
 
 <h1 id="2">2. Brief Summary of Instructions</h1>
 
