@@ -87,7 +87,7 @@ The first line has the same effect as we produce the flamegraph, and the latter 
 
 So in this following graph, the width of the figure is as same as the flamegraph when the 50 flows of TCP transmission without NAT. The red boxes are the functions that will increase the usage of CPU while blue boxes functions will decreasing when we have NAT running.
 
-<p align="center">__50 streams of TCP flow Differential FlameGraph__</p>
+<p align="center">__50 streams of TCP flow Differential FlameGraphs__</p>
 
 [![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff-tcp-50.svg)](https://fy45.github.io/diff-tcp-50.svg)
 
