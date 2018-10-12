@@ -37,7 +37,7 @@ Finally, we could view the real-time performance for the specific event of the c
 
 As we want to compare the performance of our middle system with and without NAT running in the KVM, so there will be a change trend of our profiling result. In that case, we found a plotting tool named [FlameGraphs](http://www.brendangregg.com/flamegraphs.html), with the help of ```perf script``` to generate the graphs for the system changes as we desired. The whole figure looks like a beating flame, which is the origin of its name. Burning at the tip of the flame is the operation that the CPU is performing, but it should be noted that the color is random and has no special meaning. The vertical indicates the depth of the call stack, and the horizontal indicates the time consumed. Because the call stack is sorted alphabetically in the horizontal direction, and the same call stack will be merged, the larger the width of a grid, the more likely it is to be a bottleneck.
 
-All the plots are stored in ```IK2200_NAT/Profiling Plot/ ```, we carried out 2 separated transport protocols with a different number of flows per set and generated its flamegraphs as the tool provided us.
+All the plots are stored in ```NAT_IK2200/Profiling Plot/ ```, we carried out 2 separated transport protocols with a different number of flows per set and generated its flamegraphs as the tool provided us.
 
 The command line we use is:
 
@@ -53,11 +53,12 @@ Conveniently, it's a combined line, * for the first part of this command we use 
 <p align="center">__50 streams of TCP flow without NAT__</p>
 
 
-[![tcp](https://rawgit.com/Fy45/NAT_IK2200/master/old_plot/Profiling%20Plot/tcp/tcp_25.svg)](https://fy45.github.io/plot/tcp_50.svg)
+[![tcp](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/tcp/tcp_50.svg)](https://fy45.github.io/tcp_50.svg)
 
 <p align="center">__50 streams of TCP flow with NAT__</p>
 
-![NAT](https://cdn.jsdelivr.net/gh/Fy45/NAT_IK2200@db86058613c0c9ddc478712a8945439fb74d2517/old_plot/Profiling%20Plot/tcp/nat_tcp_50.svg?sanitize=true)
+[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/tcp/nat_tcp_50.svg)]
+(https://fy45.github.io/nat_tcp_50.svg)
 
 It's obviously to obtain from the graphs that the transmitting process using NAT is taking more of CPU performance than without NAT in the middle.
 
@@ -88,7 +89,8 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 <p align="center">__50 streams of TCP flow Differential FlameGraph__</p>
 
-![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/old_plot/Profiling%20Plot/tcp/diff-50_tcp.svg)
+[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff-tcp-50.svg)]
+(https://fy45.github.io/diff-tcp-50.svg)
 
 <h1 id="2">2. Brief Summary of Instructions</h1>
 
