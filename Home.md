@@ -93,6 +93,7 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 [![second](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff1.svg)](https://fy45.github.io/diff1.svg)
 
+
 The second differential flame graph has a different meaning since the situation of we performed NAT or not has different functions in the script. The second flame graph was produced by 
 ```
 FlameGraph/difffolded.pl -n name_of_flow.folded nat_name_of_flow.folded | FlameGraph/flamegraph.pl > graphs/diff.svg
