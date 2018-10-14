@@ -223,6 +223,7 @@ e.g.
 sudo cp cfg/simple_cfg.yaml /etc/trex_cfg.yaml
 ```
 参考是我local 虚拟机上的配置，DUT我至今没有完全理解其主要作用，但在配置文件中他担当了发包下一跳端口的地址，也就是我们NAT上与其相对应的IP。
+In Trex Manual doc, you can find more command to fit your requirements. [Trex Manual Book](https://trex-tgn.cisco.com/trex/doc/trex_book.pdf)
 
 ```
 sudo ./t-rex-64 -i (start the server)
