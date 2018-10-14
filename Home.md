@@ -45,7 +45,10 @@ The command line we use is:
 perf script -i data/name_of_flow.data | FlameGraph/stackcollapse-perf.pl | FlameGraph/flamegraph.pl > graphs/name_of_flow.svg
 ```
 
-Conveniently, it's a combined line, * for the first part of this command we use ```perf script``` to analyze the perf data and create the collapsed call stack file.* Then use ```stackcollapse-perf.pl``` in FlameGraphs to collapse the symbols the former file, from folded file to unfolded one.*  Finally, we generate the flame graph in _.svg_ format.
+Conveniently, it's a combined line, 
+* for the first part of this command we use ```perf script``` to analyze the perf data and create the collapsed call stack file.
+* Then use ```stackcollapse-perf.pl``` in FlameGraphs to collapse the symbols the former file, from folded file to unfolded one.
+*  Finally, we generate the flame graph in _.svg_ format.
 
 **SVG** (Scalable Vector Graphics) format of figures is designed as an interactive figure, it has lots of useful functions. For example, it can zoom in/out the whole graph; and with mouse click/fly on a certain box, it will show the function and its percentage of CPU utilization. Here we show the Plot of 50 TCP streams transmitting without/with NAT as an example, you can browse others in our repository:
 
