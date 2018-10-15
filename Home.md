@@ -56,11 +56,11 @@ Conveniently, it's a combined line,
 <p align="center">__50 streams of TCP flow without NAT__</p>
 
 
-[![tcp](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/tcp/tcp_50.svg)](https://fy45.github.io/tcp_50.svg)
+[![tcp](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/tcp/tcp_50.svg)](https://fy45.github.io/tcp_50.svg)
 
 <p align="center">__50 streams of TCP flow with NAT__</p>
 
-[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/tcp/nat_tcp_50.svg)](https://fy45.github.io/nat_tcp_50.svg)
+[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/tcp/nat_tcp_50.svg)](https://fy45.github.io/nat_tcp_50.svg)
 
 
 It's obviously to obtain from the graphs that the transmitting process using NAT is taking more of CPU performance than without NAT in the middle.
@@ -69,7 +69,7 @@ It's obviously to obtain from the graphs that the transmitting process using NAT
 
 As I claimed in the previous section, we want to see the tendency of CPU utilization on different functions for comprehensive analysis. So we introduce the [Differential Flame Graphs](http://www.brendangregg.com/blog/2014-11-09/differential-flame-graphs.html) into our graph analysis.
 
-In the ordinary FlameGraphs, it only indicates the function of the top layer which occupies the largest width. As long as there is a "plateaus", it means that the function may have performance problems.
+In the ordinary FlameGraphs, it only indicates the function of the top layer which occupies the largest width. As long as it reached "plateaus", it means that the function may have performance problems.
 
 However, in order to deal with the performance regression problem, it is necessary to continuously switch the contrast between the flamegraph before and after the modification or in different periods and scenes to find out the problem. The red/blue differential flame graphs use two colors to indicate the state, the red indicates the growth, blue indicates attenuation. The principle of coloring is that if the stack frame appears more frequently in ```name_of_flow2. data```, it is marked in red, otherwise, it is marked in blue. The color is filled according to the difference before and after the modification.
 
@@ -92,9 +92,9 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 <p align="center">__50 streams of TCP flow Differential FlameGraphs__</p>
 
-[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff-tcp-50.svg)](https://fy45.github.io/diff-tcp-50.svg)
+[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/diff/diff-tcp-50.svg)](https://fy45.github.io/diff-tcp-50.svg)
 
-[![second](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling%20Plot/diff/diff1.svg)](https://fy45.github.io/diff1.svg)
+[![second](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/-diff/-diff-tcp-50.svg)](https://fy45.github.io/-diff-tcp-50.svg)
 
 
 The second differential flame graph has a different meaning since the situation of we performed NAT or not has different functions in the script. The second flame graph was produced by 
