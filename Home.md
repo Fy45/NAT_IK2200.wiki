@@ -56,11 +56,11 @@ Conveniently, it's a combined line,
 <p align="center">__50 streams of TCP flow without NAT__</p>
 
 
-[![tcp](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/tcp/tcp_50.svg)](https://fy45.github.io/tcp_50.svg)
+[![tcp](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/tcp/tcp_50.svg)](https://www.14yhl9t.com/NAT_IK2200/tcp/tcp_50.svg)
 
 <p align="center">__50 streams of TCP flow with NAT__</p>
 
-[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/tcp/nat_tcp_50.svg)](https://fy45.github.io/nat_tcp_50.svg)
+[![NAT](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/tcp/nat_tcp_50.svg)](https://www.14yhl9t.com/NAT_IK2200/tcp/nat_tcp_50.svg)
 
 
 It's obviously to obtain from the graphs that the transmitting process using NAT is taking more of CPU performance than without NAT in the middle.
@@ -92,9 +92,9 @@ So in this following graph, the width of the figure is as same as the flamegraph
 
 <p align="center">__50 streams of TCP flow Differential FlameGraphs__</p>
 
-[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/diff/diff-tcp-50.svg)](https://fy45.github.io/diff-tcp-50.svg)
+[![Differential plot of TCP](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/diff/diff-tcp-50.svg)](https://www.14yhl9t.com/NAT_IK2200/diff/diff-tcp-50.svg)
 
-[![second](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/-diff/-diff-tcp-50.svg)](https://fy45.github.io/-diff-tcp-50.svg)
+[![second](https://rawgit.com/Fy45/NAT_IK2200/master/Profiling_plots/-diff/-diff-tcp-50.svg)](https://www.14yhl9t.com/NAT_IK2200/diff/-diff-tcp-50.svg)
 
 
 The second differential flame graph has a different meaning since the situation of we performed NAT or not has different functions in the script. The second flame graph was produced by 
